@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanderson Hacker</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080000;
+  color: red;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#aviso {
+  padding: 25px;
+  animation: piscar .7s infinite alternate;
+}
+
+h1 {
+  font-size: 34px;
+  text-shadow: 0 0 15px red;
+}
+
+p {
+  color: white;
+  font-size: 17px;
+}
+
+@keyframes piscar {
+  from { opacity: 1; }
+  to { opacity: .55; }
+}
+
+#final {
+  display: none;
+  padding: 20px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.monstro {
+  margin: 20px auto;
+  animation: tremer .15s infinite alternate;
+  filter: drop-shadow(0 0 20px red);
+}
+
+@keyframes tremer {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+.dados {
+  border: 2px solid red;
+  padding: 12px;
+  margin-top: 20px;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.vermelho {
+  color: red;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="aviso">
+  <h1>⚠ VOCÊ FOI HACKEADO ⚠</h1>
+  <h2>POR: WANDERSON HACKER</h2>
+  <p>SEU CELULAR FOI INVADIDO!</p>
+  <p>SISTEMA COMPROMETIDO...</p>
+  <p>CLIQUE COM 4 DEDOS NA TELA PRA TIRAR O HACKER!...</p>
+</div>
+
+<div id="final">
+
+  <h1>⚠ CELULAR INVADIDO ⚠</h1>
+  <h2>POR: WANDERSON HACKER</h2>
+
+  <div class="monstro">
+    <svg viewBox="0 0 300 260" width="100%"
+         style="max-width:300px">
+      <defs>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <path d="M85 75 Q25 5 65 0 Q75 45 120 50"
+        fill="#850000" stroke="red" stroke-width="5"/>
+      <path d="M215 75 Q275 5 235 0 Q225 45 180 50"
+        fill="#850000" stroke="red" stroke-width="5"/>
+
+      <path d="M45 100 Q40 35 150 30
+        Q260 35 255 100 L235 205
+        Q150 285 65 205 Z"
+        fill="#240000" stroke="#ff1717" stroke-width="5"/>
+
+      <path d="M65 105 L135 115 L105 145 Z"
+        fill="white" filter="url(#glow)"/>
+      <path d="M235 105 L165 115 L195 145 Z"
+        fill="white" filter="url(#glow)"/>
+
+      <path d="M75 165 Q150 230 225 165
+        Q150 260 75 165"
+        fill="#050000" stroke="red" stroke-width="4"/>
+
+      <path d="M95 176 L115 195 L125 178
+        L145 200 L160 178 L180 195 L200 176"
+        fill="white"/>
+    </svg>
+  </div>
+
+  <h2>SEU CELULAR FOI INVADIDO POR HACKER!</h2>
+  <p>Boa sorte hahaha!</p>
+
+  <h2 class="vermelho">
+    Seus dados estarão comigo.
+  </h2>
+
+  <div class="dados">
+    <p>Nome do paciente:
+      <span class="vermelho">
+        Diego da Silva Alves de Jesus
+      </span>
+    </p>
+
+    <p>Nome da mãe:
+      <span class="vermelho">
+        Bruna Scarlat Barbara da Silva
+      </span>
+    </p>
+
+    <p>Nome da bisa vó:
+      <span class="vermelho">
+        Maria Belarmin de Paiva
+      </span>
+    </p>
+  </div>
+
+  <h1>☠ PARABÉNS ☠</h1>
+
+  <h2 class="vermelho">
+    BOA SORTE TENTANDO TIRAR O VÍRUS!!!
+  </h2>
+
+</div>
+
+<script>
+let removido = false;
+
+document.addEventListener("touchstart", function(e) {
+  if (removido) return;
+
+  if (e.touches.length >= 4) {
+    removido = true;
+    document.getElementById("aviso").style.display = "none";
+    document.getElementById("final").style.display = "block";
+  }
+}, {passive: true});
+</script>
+
+</body>
+</html>
